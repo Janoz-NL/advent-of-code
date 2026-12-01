@@ -7,8 +7,9 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.PriorityQueue;
 import java.util.Set;
-import java.util.TreeSet;
 import java.util.stream.Stream;
 
 public class Histogram<K, N extends Number & Comparable<N>> {
@@ -42,26 +43,31 @@ public class Histogram<K, N extends Number & Comparable<N>> {
     }
 
     /**
-     * @param comparatorWhenAmountEqual comperator to sort keys when they have the same ammount. Because
+     * @param onEqual comperator to sort keys when they have the same ammount. Because
      *                                  the sortorder is reversed (biggest first) the comperator is also
      *                                  applied reversed. Biggest first! (default comparators sort from
      *                                  small to big)
      * @return a sorted list of keys, with the most frequent first.
      */
-    public List<K> sorted(Comparator<K> comparatorWhenAmountEqual) {
-        return sortedStream(comparatorWhenAmountEqual).toList();
+    public List<K> sorted(Comparator<K> onEqual) {
+        return sortedStream(onEqual).toList();
     }
 
-    public Stream<K> sortedStream(Comparator<K> comparatorWhenAmountEqual) {
-        TreeSet<K> result = new TreeSet<>((o1, o2) -> {
-            int comp = backingMap.get(o2).compareTo(backingMap.get(o1));
+    public Stream<K> sortedStream(Comparator<K> onEqual) {
+        PriorityQueue<K> priorityQueue = new PriorityQueue<>(backingMap.size(),frequencyComparator(onEqual).reversed());
+        priorityQueue.addAll(backingMap.keySet());
+        return Stream.generate(priorityQueue::poll)
+                .takeWhile(Objects::nonNull);
+    }
+
+    private Comparator<K> frequencyComparator(Comparator<K> onEqual) {
+        return (o1, o2) -> {
+            int comp = backingMap.get(o1).compareTo(backingMap.get(o2));
             if (comp == 0) {
-                return comparatorWhenAmountEqual.compare(o2,o1);
+                return onEqual.compare(o1, o2);
             }
             return comp;
-        });
-        result.addAll(backingMap.keySet());
-        return result.stream();
+        };
     }
 
 
