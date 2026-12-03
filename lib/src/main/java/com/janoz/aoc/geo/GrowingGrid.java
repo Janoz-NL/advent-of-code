@@ -85,6 +85,7 @@ public class GrowingGrid<T> implements Grid<T>{
         this.maxX = maxX;
     }
 
+    @Override
     public boolean isEmpty(Point p) {
         return !everPut(p);
     }
@@ -147,8 +148,13 @@ public class GrowingGrid<T> implements Grid<T>{
         return IntStream.rangeClosed(minY,maxY).mapToObj(y -> new Point(x,y)).map(this::peek);
     }
 
+    @Override
+    public Stream<Point> streamPoints() {
+        return data.keySet().stream();
+    }
+
     public Stream<Point> streamPoints(Predicate<T> filter) {
-        return data.entrySet().stream().filter(e -> filter.test(e.getValue())).map(Map.Entry::getKey);
+        return streamPoints().filter(p -> filter.test(get(p)));
     }
 
     public void shrink() {

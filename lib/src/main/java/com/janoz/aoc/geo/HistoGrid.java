@@ -23,8 +23,8 @@ public class HistoGrid<T> implements Grid<T> {
 
     /**
      *
-     * @param width
-     * @param height
+     * @param width of grid
+     * @param height of grid
      * @param data initial data. A point should only be available on 1 of the sets
      */
     public HistoGrid(int width, int height, Map<T, Set<Point>> data) {
@@ -66,6 +66,11 @@ public class HistoGrid<T> implements Grid<T> {
             if (e.getValue().contains(p)) return e.getKey();
         }
         return null;
+    }
+
+    @Override
+    public boolean isEmpty(Point p) {
+        return get(p) == null;
     }
 
     @Override

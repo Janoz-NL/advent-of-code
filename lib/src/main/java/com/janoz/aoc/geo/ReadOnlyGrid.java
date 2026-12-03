@@ -28,6 +28,10 @@ public interface ReadOnlyGrid<T> {
 
     int getHeight();
 
+    default boolean isEmpty(Point p) {
+        return false; // The assumption is nothing is empty
+    }
+
     default boolean inGrid(Point p) {
         return
                 p.x >=0 && p.x < getWidth() &&
@@ -46,8 +50,11 @@ public interface ReadOnlyGrid<T> {
         return streamPoints().map(this::get);
     }
 
+    /**
+     * @return a stream of non empty points with undefined order
+     */
     default Stream<Point> streamPoints() {
-        return streamAllPoints();
+        return streamAllPoints().filter(this::isEmpty);
     }
 
     /**
@@ -200,6 +207,11 @@ public interface ReadOnlyGrid<T> {
             @Override
             public Stream<Point> streamPoints() {
                 return data.keySet().stream().filter(p -> filter.test(get(p)));
+            }
+
+            @Override
+            public boolean isEmpty(Point p) {
+                return data.containsKey(p);
             }
         };
     }
