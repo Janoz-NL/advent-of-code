@@ -38,7 +38,7 @@ public class Day3 {
     private static int findRotatedSquares(Grid<Boolean> field, Point point) {
         int total = 0;
         for (int sx = 0; sx <= point.x; sx++) {
-            for (int sy = 1; sy <= point.y; sy++) {
+            for (int sy = 1; sy <= point.y-sx; sy++) {
                 if (hasTrees(field, point, sx,sy)) {
                     total++;
                 }
@@ -46,7 +46,6 @@ public class Day3 {
         }
         return total;
     }
-
 
     /**
      * Assuming P has a tree. Check if 3 other corners also have a tree.
