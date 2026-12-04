@@ -14,6 +14,7 @@ import java.io.StringReader;
 import java.net.URL;
 import java.net.URLConnection;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Properties;
@@ -104,7 +105,12 @@ public class AocInput<T> {
     public static AocInput<String> of(int year, int day, Function<String,String> mapper) {
         try {
             Properties p = new Properties();
-            p.load(new FileReader("./application.properties"));
+            if (Files.exists(new File("./application.properties").toPath())) {
+                p.load(new FileReader("./application.properties"));
+            } else {
+                //when the application runs in the context of the module
+                p.load(new FileReader("../application.properties"));
+            }
             File directory = new File(p.getProperty("inputs"));
             File input = new File(directory, String.format("input_%s_%s.txt", year, day));
             if (!input.exists()) {

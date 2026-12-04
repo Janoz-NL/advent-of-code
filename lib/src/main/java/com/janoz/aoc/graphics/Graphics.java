@@ -62,8 +62,16 @@ public class Graphics {
     }
 
     public static BufferedImage gridImage(int width, int height, int blocksize, int bordersize, Color color) {
+        return gridImage(width,height,blocksize,bordersize,color,null);
+    }
+
+    public static BufferedImage gridImage(int width, int height, int blocksize, int bordersize, Color color, Color background) {
         BufferedImage image = new BufferedImage(width * blocksize + bordersize,height * blocksize + bordersize, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2d = (Graphics2D) image.getGraphics();
+        if (background != null) {
+            g2d.setColor(background);
+            g2d.fillRect(0, 0, width * blocksize + bordersize, height * blocksize + bordersize);
+        }
         g2d.setColor(color);
         for (int x=0;x<=width; x++){
             g2d.fillRect(x * blocksize,0, bordersize,height * blocksize + bordersize);
@@ -73,6 +81,7 @@ public class Graphics {
         }
         return image;
     }
+
 
     public static <T> BufferedImage toImage(ReadOnlyGrid<T> grid, Function<T, Color> mapper, int type) {
         return toBigImage(grid, mapper, 1,0,type);
