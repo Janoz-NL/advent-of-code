@@ -37,8 +37,10 @@ public class Day3 {
 
     private static int findRotatedSquares(Grid<Boolean> field, Point point) {
         int total = 0;
-        for (int sx = 0; sx <= point.x; sx++) {
-            for (int sy = 1; sy <= point.y-sx; sy++) {
+        int maxX = Math.min(point.x, point.y);
+        for (int sx = 0; sx <= maxX; sx++) {
+            int maxY = Math.min(point.y-sx + 1, field.getWidth() - point.x);
+            for (int sy = 1; sy < maxY; sy++) {
                 if (hasTrees(field, point, sx,sy)) {
                     total++;
                 }
