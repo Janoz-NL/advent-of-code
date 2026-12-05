@@ -18,19 +18,14 @@ public class Day5 {
         Set<Function<Integer,Integer>> buttons = parseButtons(input.iterator().next());
         Set<Integer> states = new HashSet<>();
         states.add(0);
-        int amount;
         int step = 0;
         do {
-            step++;
-            amount = states.size();
-            states.addAll(states.stream()
-                    .flatMap(m->getNext(m, buttons).stream().filter(n -> n < 10000))
-                    .collect(Collectors.toSet())
-            );
-            if (step == 3) {
-                System.out.println("Part 1: " + states.stream().mapToInt(Integer::intValue).sum());
-            }
-        } while (states.size() > amount);
+            if (step++ == 3) System.out.println("Part 1: " + states.stream().mapToInt(Integer::intValue).sum());
+        } while (states.addAll(states.stream()
+                    .flatMap(m-> getNext(m, buttons)
+                                            .stream()
+                                            .filter(n -> n < 10000))
+                    .collect(Collectors.toSet())));
         System.out.println("Part 2: " +states.stream().mapToInt(Integer::intValue).sum());
     }
 
