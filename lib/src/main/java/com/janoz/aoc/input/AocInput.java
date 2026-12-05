@@ -104,14 +104,20 @@ public class AocInput<T> {
 
     public static AocInput<String> of(int year, int day, Function<String,String> mapper) {
         try {
+            boolean inModule = false;
             Properties p = new Properties();
             if (Files.exists(new File("./application.properties").toPath())) {
                 p.load(new FileReader("./application.properties"));
             } else {
                 //when the application runs in the context of the module
+                inModule = true;
                 p.load(new FileReader("../application.properties"));
             }
-            File directory = new File(p.getProperty("inputs"));
+            String inputDir = p.getProperty("inputs");
+            if (inModule && inputDir.startsWith("./")) {
+                inputDir = "." +  inputDir;
+            }
+            File directory = new File(inputDir);
             File input = new File(directory, String.format("input_%s_%s.txt", year, day));
             if (!input.exists()) {
                 directory.mkdirs();
