@@ -21,55 +21,46 @@ public class Day6 {
 
     static void solve(AocInput<String> input) {
         Map<Integer,Set<Integer>> map = fullyConnect(parse(input));
-        Integer corner = map.entrySet().parallelStream()
+        Set<Integer> corners = map.entrySet().parallelStream()
                 .filter(e -> e.getValue().size() == 2)
-                .findAny()
                 .map(Map.Entry::getKey)
-                .orElseThrow(() -> new RuntimeException("No corner found"));
+                .collect(Collectors.toSet());
 
-        int size = (int)Math.sqrt(map.size()); // It's a square
-        if (size * size != map.size()) {
-            throw new RuntimeException("Grid not square (" + (size*size) + " != " + map.size() + ")");
-        }
         UniqueGrid grid = new UniqueGrid();
 
-        grid.put(new Point(0,0),corner);
+        grid.put(new Point(0,0),corners.iterator().next());
         //top row
-        for (int x=1; x<size;x++) {
-            grid.put(new Point(x,0), getNextBorderNeigbour(map, grid.get(new Point(x-1,0)), grid.get(new Point(x-2, 0))));
-        }
+        int width = 1;
+        do {
+            grid.put(new Point(width,0), getNextBorderNeigbour(map, grid.get(new Point(width-1,0)), grid.get(new Point(width-2, 0))));
+            width++;
+        } while (! corners.contains(grid.get(new Point(width-1,0))));
+
+        int height = map.size() / width;
 
         //left row
         grid.put(new Point(0,1), getNextBorderNeigbour(map, grid.get(new Point(0,0)), grid.get(new Point(1,0))));
-        for (int y=2; y<size;y++) {
+        for (int y=2; y<height;y++) {
             grid.put(new Point(0,y), getNextBorderNeigbour(map, grid.get(new Point(0,y-1)), grid.get(new Point(0, y-2))));
         }
 
         //rest
-        for (int x=1;x<size;x++) {
-            for (int y=1;y<size;y++) {
+        for (int x=1;x<width;x++) {
+            for (int y=1;y<height;y++) {
                 Set<Integer> leftNeighbours = map.get(grid.get(new Point(x-1, y)));
                 Set<Integer> topNeighbours = map.get(grid.get(new Point(x, y-1)));
-                try {
-                    grid.put(new Point(x, y), leftNeighbours.stream()
-                            .filter(topNeighbours::contains) //find point top and left neighbour has
-                            .filter(v -> !grid.containsValue(v)) // that isn't the topleft point
-                            .findAny()
-                            .orElseThrow(() -> new RuntimeException("No neighbour found")));
-                } catch (RuntimeException e) {
-                    System.out.println(x +" ," + y);
-
-                    System.out.println("left : " + leftNeighbours.stream().map(i -> ""+i).collect(Collectors.joining(",")));
-                    System.out.println("top  : " + leftNeighbours.stream().map(i -> ""+i).collect(Collectors.joining(",")));
-                    throw e;
-                }
+                grid.put(new Point(x, y), leftNeighbours.stream()
+                        .filter(topNeighbours::contains) //find point top and left neighbour has
+                        .filter(v -> !grid.containsValue(v)) // that isn't the topleft point
+                        .findAny()
+                        .orElseThrow(() -> new RuntimeException("No neighbour found")));
             }
         }
 
-        System.out.println("Part 1: " + grid.get(new Point(size/2,size/2)));
+        System.out.println("Part 1: " + grid.get(new Point(width/2,height/2)));
 
 
-        System.out.println("Part 1: " + findTransformations(grid.get(1), new Point(47,30))
+        System.out.println("Part 2: " + findTransformations(grid.get(1), new Point(47,30))
                 .filter(t -> t.apply(grid.get(2)).equals(new Point(29,59)))
                 .filter(t -> t.apply(grid.get(3)).equals(new Point(56,35)))
                         .findAny()
