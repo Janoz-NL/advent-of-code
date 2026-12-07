@@ -97,17 +97,8 @@ public class Day6 {
 
     static Map<Integer,Set<Integer>> parse(AocInput<String> input){
         return input.stream().map(s -> s.split("-")).collect(Collectors.toMap(
-                s -> {
-                    long candidate = Long.parseLong(s[0]);
-                    if (candidate > Integer.MAX_VALUE) System.out.println("candidate is greater than Integer.MAX_VALUE");
-                    return (int)candidate;
-                },
-                s -> {
-                    Set<Integer> result = new HashSet<>();
-                    Arrays.stream(s[1].split(",")).map(Integer::parseInt).forEach(result::add);
-                    return result;
-                    }
-        ));
+                s -> Integer.parseInt(s[0]),
+                s -> Arrays.stream(s[1].split(",")).map(Integer::parseInt).collect(Collectors.toSet())));
     }
 
     private static class UniqueGrid {
