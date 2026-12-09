@@ -126,4 +126,14 @@ public class BorderedGrid implements Grid<Integer>{
             System.out.println();
         }
     }
+
+    @Override
+    public BorderedGrid copy() {
+        int[][] clone = new int[grid.length][];
+        for (int i = 0; i < grid.length; i++) {
+            clone[i] = grid[i].clone();
+        }
+
+        return new BorderedGrid(clone, this.border);
+    }
 }

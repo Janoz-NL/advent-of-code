@@ -8,6 +8,8 @@ import java.util.stream.IntStream;
 
 public interface Grid<T> extends ReadOnlyGrid<T> {
 
+    Grid<T> copy();
+
     void put(Point p, T v);
     T put(Point p, Function<T,T> f);
 
@@ -32,4 +34,6 @@ public interface Grid<T> extends ReadOnlyGrid<T> {
         } while (true);
         touch.accept(new Point(0,y));
     }
+
+
 }

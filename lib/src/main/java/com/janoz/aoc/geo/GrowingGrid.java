@@ -35,6 +35,7 @@ public class GrowingGrid<T> implements Grid<T>{
         return new Point(minX, minY);
     }
 
+    @Override
     public GrowingGrid<T> copy() {
         GrowingGrid<T> result = new GrowingGrid<>(emptyValue);
         result.data = new HashMap<>(data);

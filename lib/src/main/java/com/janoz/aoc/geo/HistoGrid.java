@@ -86,4 +86,9 @@ public class HistoGrid<T> implements Grid<T> {
     public Stream<Point> streamPoints() {
         return data.values().stream().flatMap(Set::stream);
     }
+
+    @Override
+    public HistoGrid<T> copy() {
+        return new HistoGrid<>(width, height, new HashMap<>(data));
+    }
 }

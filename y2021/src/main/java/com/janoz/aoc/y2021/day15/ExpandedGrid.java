@@ -53,4 +53,9 @@ public class ExpandedGrid implements Grid<Integer> {
     public Integer put(Point p, Function<Integer, Integer> f) {
         throw new UnsupportedOperationException("Nope");
     }
+
+    @Override
+    public ExpandedGrid copy() {
+        return new ExpandedGrid(backing.copy(), this.size);
+    }
 }
