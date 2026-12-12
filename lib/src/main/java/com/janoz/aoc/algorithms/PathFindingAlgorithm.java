@@ -45,6 +45,10 @@ public abstract class PathFindingAlgorithm<NODE> {
 
     public abstract void setAlgorithmCallback(Consumer<NODE> algorithmCallback);
 
+    public void reset() {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
     /**
      * Path is backtracking so assumes a two-way maze
      * @param end eindpoint of the path

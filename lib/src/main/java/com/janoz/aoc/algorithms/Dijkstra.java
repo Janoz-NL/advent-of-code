@@ -75,6 +75,11 @@ public class Dijkstra<NODE> extends PathFindingAlgorithm<NODE> {
         return reversedMeighbourProducer.apply(node);
     }
 
+    @Override
+    public void reset() {
+        distanceMap.clear();
+    }
+
     public void setAlgorithmCallback(Consumer<NODE> algorithmCallback) {
         this.algorithmCallback = algorithmCallback;
     }
